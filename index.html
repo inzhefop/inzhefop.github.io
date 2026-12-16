@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inzhefop · from Minecraft mods to local AI</title>
+<meta name="description" content="Projects by inzhefop: local AI and Minecraft mods with over 10 million downloads.">
+<meta name="theme-color" content="#0e0b0b">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/avatar.jpg" alt="" width="28" height="28">inzhefop</a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#mods">Mods</a>
+    <a href="https://github.com/inzhefop">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow">Physics &amp; CS student · Game &amp; mod dev · Germany</p>
+      <h1>From placing blocks<br>to <span>running models.</span></h1>
+      <p class="lead">I come from Minecraft modding, where my mods passed <strong>10 million downloads</strong> on CurseForge. These days I'm into <strong>local AI</strong>: models that run on your own machine.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn" href="#mods">The mods</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Mod downloads</dt><dd data-count="10.8" data-suffix="M">10.8M</dd></div>
+        <div><dt>CurseForge projects</dt><dd data-count="10">10</dd></div>
+        <div><dt>Local tok/s, 31B model</dt><dd data-count="25" data-prefix="~">~25</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <p class="eyebrow">GitHub</p>
+    <h2>Current project</h2>
+
+    <article class="card feature reveal">
+      <div>
+        <h3>metal-g4</h3>
+        <p>A from-scratch Metal inference engine for single-user chat with Gemma 4 31B on Apple M5 Macs. Hand-written kernels, 4-bit quantization, a prompt cache for long chats and an OpenAI-compatible server.</p>
+        <ul class="tags"><li>C++20</li><li>Metal</li><li>Local AI</li></ul>
+        <a class="more" href="https://github.com/inzhefop/metal-g4">View on GitHub →</a>
+      </div>
+      <pre class="term" aria-label="Example server output"><code><b>$</b> metal-g4 serve -m gemma-4-31B-it-q4k
+serving on http://127.0.0.1:8080/v1
+
+prompt 2980 tok   4.66s
+<em>gen    25.25 tok/s</em>
+
+<i># regenerate: cache hit</i>
+prompt 2980 tok   0.04s
+<em>gen    25.35 tok/s</em></code></pre>
+    </article>
+  </section>
+
+  <section id="mods" class="wrap">
+    <p class="eyebrow">CurseForge</p>
+    <h2>Where I came from</h2>
+    <p class="sub">My Minecraft mods. 10.8M downloads across all projects (as of December 2026).</p>
+    <ul class="mods" id="modlist"></ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© inzhefop</span>
+  <span><a href="https://github.com/inzhefop">GitHub</a> · <a href="https://www.curseforge.com/members/inzhefop/projects">CurseForge</a></span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

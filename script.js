@@ -1,0 +1,80 @@
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Mod cards. Download counts are a CurseForge snapshot from December 2026.
+const mods = [
+  ['iron-generators', 'Iron Generators', '4.3M', 'Power generators, from Stone to Netherite.'],
+  ['inzhefop-core', "inzhefop's Core", '3.1M', 'Core library for my mods, with debugging tools and utilities.'],
+  ['extra-utilities-reborn', 'Extra Utilities Reborn', '879.8K', 'Extra Utilities, reimagined for modern modded Minecraft.'],
+  ['avaritia-furnace', 'Avaritia Furnace', '615.8K', 'An incredible furnace in the style of the Avaritia mod.'],
+  ['draconic-machinery', 'Draconic Machinery', '591.9K', 'Unofficial Draconic Evolution addon with more tech.'],
+  ['mekanism-matter', 'Mekanism Matter', '441.2K', 'Unofficial Mekanism addon: energy ⬌ matter conversion.'],
+  ['quantum-quarry-plus', 'Quantum Quarry Plus', '407.9K', 'A quarry that mines from a contained dimension.'],
+  ['ultimate-solar-panels', 'Ultimate Solar Panels', '38.1K', 'Advanced and Super Solar Panels combined into one mod.'],
+  ['advanced-crop-procession', 'Advanced Crop Procession', '845', 'Do more with your crops, the scientific way.'],
+  ['eco-craft', 'Ecocraft Evolution', '505', 'CurseForge x MCreator project.'],
+];
+document.getElementById('modlist').innerHTML = mods.map(([slug, name, label, text]) => `
+  <li class="reveal"><a class="card mod" href="https://www.curseforge.com/minecraft/mc-mods/${slug}">
+    <img src="assets/${slug}.png" alt="" width="64" height="64" loading="lazy">
+    <div><h3>${name}</h3><p>${text}</p></div>
+    <div class="dl"><b>${label}</b>downloads</div>
+  </a></li>`).join('');
+
+// Fade in on scroll
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }));
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+// Count-up stats
+if (!reduced) document.querySelectorAll('[data-count]').forEach(el => {
+  const { count, prefix = '', suffix = '' } = el.dataset;
+  const digits = (count.split('.')[1] || '').length, start = performance.now();
+  requestAnimationFrame(function step(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / 1200));
+    el.textContent = prefix + (count * (1 - (1 - t) ** 3)).toFixed(digits) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  });
+});
+
+// Hero background: blocks on the left turn into a network of nodes on the right
+const field = document.getElementById('field'), f = field.getContext('2d');
+let w, h, dots = [];
+function resize() {
+  w = field.clientWidth; h = field.clientHeight;
+  const d = devicePixelRatio || 1;
+  field.width = w * d; field.height = h * d; f.setTransform(d, 0, 0, d, 0, 0);
+  dots = Array.from({ length: Math.min(70, w / 14 | 0) }, () => ({
+    x: Math.random() * w, y: Math.random() * h, v: .1 + Math.random() * .25 }));
+  draw();
+}
+function draw() {
+  f.clearRect(0, 0, w, h);
+  dots.forEach((a, i) => {
+    const mix = a.x / w, s = 10 - mix * 6;
+    f.fillStyle = `rgba(255,${70 + mix * 50 | 0},36,.45)`;
+    f.beginPath();
+    f.roundRect ? f.roundRect(a.x - s / 2, a.y - s / 2, s, s, mix * s / 2) : f.rect(a.x - s / 2, a.y - s / 2, s, s);
+    f.fill();
+    if (mix > .4) dots.slice(i + 1).forEach(b => {
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (b.x > w * .4 && dist < 120) {
+        f.strokeStyle = `rgba(255,90,40,${(1 - dist / 120) * .3})`;
+        f.beginPath(); f.moveTo(a.x, a.y); f.lineTo(b.x, b.y); f.stroke();
+      }
+    });
+  });
+}
+let lastWidth = 0;
+addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; resize(); } });
+lastWidth = innerWidth; resize();
+if (!reduced) (function tick() {
+  if (scrollY < h) {
+    dots.forEach(p => { p.x = (p.x + p.v) % w; });
+    draw();
+  }
+  requestAnimationFrame(tick);
+})();
