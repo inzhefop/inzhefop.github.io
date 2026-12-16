@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>inzhefop · from Minecraft mods to local AI</title>
-<meta name="description" content="Projects by inzhefop: local AI and Minecraft mods with over 10 million downloads.">
+<title>My Projects</title>
+<meta name="description" content="Projects by inzhefop: metal-g4, Heavensent and Minecraft mods with over 10 million downloads.">
 <meta name="theme-color" content="#0e0b0b">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="stylesheet" href="style.css">
@@ -20,44 +20,42 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <p class="eyebrow">Physics &amp; CS student · Game &amp; mod dev · Germany</p>
-      <h1>From placing blocks<br>to <span>running models.</span></h1>
-      <p class="lead">I come from Minecraft modding, where my mods passed <strong>10 million downloads</strong> on CurseForge. These days I'm into <strong>local AI</strong>: models that run on your own machine.</p>
-      <div class="actions">
-        <a class="btn solid" href="#projects">See my projects</a>
-        <a class="btn" href="#mods">The mods</a>
-      </div>
-      <dl class="stats">
-        <div><dt>Mod downloads</dt><dd data-count="10.8" data-suffix="M">10.8M</dd></div>
-        <div><dt>CurseForge projects</dt><dd data-count="10">10</dd></div>
-        <div><dt>Local tok/s, 31B model</dt><dd data-count="25" data-prefix="~">~25</dd></div>
-      </dl>
-    </div>
-  </section>
-
+  <canvas id="field" aria-hidden="true"></canvas>
   <section id="projects" class="wrap">
-    <p class="eyebrow">GitHub</p>
-    <h2>Current project</h2>
+    <h2>Current projects</h2>
+
+    <article class="game reveal" id="heavensent">
+      <div class="slides" aria-hidden="true"></div>
+      <div class="about">
+        <h3>Heavensent</h3>
+        <p>A voxel exploration game in C11 on my own Vulkan engine, set on a single pillar of rock above a bottomless void.</p>
+        <ul class="tags"><li>C11</li><li>Vulkan 1.3</li><li>In development</li></ul>
+      </div>
+      <div class="arrows">
+        <button type="button" data-step="-1" aria-label="Previous screenshot">←</button>
+        <button type="button" data-step="1" aria-label="Next screenshot">→</button>
+      </div>
+    </article>
 
     <article class="card feature reveal">
       <div>
         <h3>metal-g4</h3>
-        <p>A from-scratch Metal inference engine for single-user chat with Gemma 4 31B on Apple M5 Macs. Hand-written kernels, 4-bit quantization, a prompt cache for long chats and an OpenAI-compatible server.</p>
+        <p>A from-scratch Metal inference engine for chatting with Gemma 4 31B on Apple M5 Macs.</p>
         <ul class="tags"><li>C++20</li><li>Metal</li><li>Local AI</li></ul>
         <a class="more" href="https://github.com/inzhefop/metal-g4">View on GitHub →</a>
       </div>
-      <pre class="term" aria-label="Example server output"><code><b>$</b> metal-g4 serve -m gemma-4-31B-it-q4k
-serving on http://127.0.0.1:8080/v1
-
-prompt 2980 tok   4.66s
-<em>gen    25.25 tok/s</em>
-
-<i># regenerate: cache hit</i>
-prompt 2980 tok   0.04s
-<em>gen    25.35 tok/s</em></code></pre>
+      <div class="bench">
+        <h4>Generation <small>tok/s by context, M5 Max</small></h4>
+        <ul>
+          <li><span>512</span><i><b style="width:100%"></b></i><em>25.6</em></li>
+          <li><span>30K</span><i><b style="width:81%"></b></i><em>20.8</em></li>
+        </ul>
+        <h4>Prompt processing <small>tok/s by prompt length</small></h4>
+        <ul>
+          <li><span>512</span><i><b style="width:100%"></b></i><em>730</em></li>
+          <li><span>30K</span><i><b style="width:57%"></b></i><em>415</em></li>
+        </ul>
+      </div>
     </article>
   </section>
 

@@ -1,5 +1,3 @@
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 // Mod cards. Download counts are a CurseForge snapshot from December 2026.
 const mods = [
   ['iron-generators', 'Iron Generators', '4.3M', 'Power generators, from Stone to Netherite.'],
@@ -29,28 +27,30 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 
-// Count-up stats
-if (!reduced) document.querySelectorAll('[data-count]').forEach(el => {
-  const { count, prefix = '', suffix = '' } = el.dataset;
-  const digits = (count.split('.')[1] || '').length, start = performance.now();
-  requestAnimationFrame(function step(now) {
-    const t = Math.min(1, Math.max(0, (now - start) / 1200));
-    el.textContent = prefix + (count * (1 - (1 - t) ** 3)).toFixed(digits) + suffix;
-    if (t < 1) requestAnimationFrame(step);
-  });
-});
 
-// Hero background: blocks on the left turn into a network of nodes on the right
-const field = document.getElementById('field'), f = field.getContext('2d');
-let w, h, dots = [];
-function resize() {
-  w = field.clientWidth; h = field.clientHeight;
-  const d = devicePixelRatio || 1;
-  field.width = w * d; field.height = h * d; f.setTransform(d, 0, 0, d, 0, 0);
-  dots = Array.from({ length: Math.min(70, w / 14 | 0) }, () => ({
-    x: Math.random() * w, y: Math.random() * h, v: .1 + Math.random() * .25 }));
-  draw();
+// Heavensent screenshots: images load only once they are about to be shown
+const slides = document.querySelector('.slides');
+const shots = [5, 3, 4, 1, 6, 2].map(n => {
+  const d = slides.appendChild(document.createElement('div'));
+  d.dataset.src = `assets/heavensent/${n}.webp`;
+  return d;
+});
+let shot = 0;
+function show(i) {
+  shots[shot].classList.remove('on');
+  shot = (i + shots.length) % shots.length;
+  const load = d => d.style.backgroundImage = `url(${d.dataset.src})`;
+  load(shots[shot]);
+  load(shots[(shot + 1) % shots.length]);
+  shots[shot].classList.add('on');
 }
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(shot + +b.dataset.step)));
+show(0);
+
+// Top background: drifting blocks that turn into a network of nodes
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const field = document.getElementById('field'), f = field.getContext('2d');
+let w, h, dots = [], lastWidth = 0;
 function draw() {
   f.clearRect(0, 0, w, h);
   dots.forEach((a, i) => {
@@ -62,15 +62,24 @@ function draw() {
     if (mix > .4) dots.slice(i + 1).forEach(b => {
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
       if (b.x > w * .4 && dist < 120) {
-        f.strokeStyle = `rgba(255,90,40,${(1 - dist / 120) * .3})`;
+        f.strokeStyle = `rgba(255,90,40,${(1 - dist / 120) * .35})`;
         f.beginPath(); f.moveTo(a.x, a.y); f.lineTo(b.x, b.y); f.stroke();
       }
     });
   });
 }
-let lastWidth = 0;
-addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; resize(); } });
-lastWidth = innerWidth; resize();
+function resize() {
+  if (innerWidth === lastWidth) return;
+  lastWidth = innerWidth;
+  w = field.clientWidth; h = field.clientHeight;
+  const d = devicePixelRatio || 1;
+  field.width = w * d; field.height = h * d; f.setTransform(d, 0, 0, d, 0, 0);
+  dots = Array.from({ length: Math.max(24, Math.min(70, w / 14 | 0)) }, () => ({
+    x: Math.random() * w, y: Math.random() * h, v: .1 + Math.random() * .25 }));
+  draw();
+}
+addEventListener('resize', resize);
+resize();
 if (!reduced) (function tick() {
   if (scrollY < h) {
     dots.forEach(p => { p.x = (p.x + p.v) % w; });
