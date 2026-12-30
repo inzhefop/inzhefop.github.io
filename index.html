@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Projects</title>
-<meta name="description" content="Projects by inzhefop: metal-g4, Peek VNC, Heavensent and Minecraft mods with over 10 million downloads.">
+<meta name="description" content="Projects by inzhefop: Lunelight, Peek VNC, Heavensent and Minecraft mods with over 10 million downloads.">
 <meta name="theme-color" content="#0e0b0b">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
@@ -37,23 +37,25 @@
       </div>
     </article>
 
-    <article class="card feature reveal">
+    <article class="card feature reveal" id="lunelight">
       <div>
-        <h3 class="app"><img src="assets/metal-g4.png" alt="" width="44" height="44" loading="lazy">metal-g4</h3>
-        <p>A from-scratch Metal inference engine for chatting with Gemma 4 31B on Apple M5 Macs.</p>
-        <ul class="tags"><li>C++20</li><li>Metal</li><li>Local AI</li></ul>
-        <a class="more" href="https://github.com/inzhefop/metal-g4">View on GitHub →</a>
+        <h3 class="app"><img src="assets/lunelight.png" alt="" width="44" height="44" loading="lazy">Lunelight</h3>
+        <p>A Metal inference engine built for a single roleplay model, LuneLight 31B, on the Apple M5 Max. Works with SillyTavern and writes two to three times as fast as llama.cpp.</p>
+        <ul class="tags"><li>C++23</li><li>Metal 4</li><li>Local AI</li></ul>
+        <a class="more" href="https://github.com/inzhefop/lunelight">View on GitHub →</a>
       </div>
       <div class="bench">
-        <h4>Generation <small>tok/s by context, M5 Max</small></h4>
+        <h4>Lunelight <small>tok/s by context, M5 Max</small></h4>
         <ul>
-          <li><span>512</span><i><b style="width:100%"></b></i><em>25.6</em></li>
-          <li><span>30K</span><i><b style="width:81%"></b></i><em>20.8</em></li>
+          <li><span>2K</span><i><b style="width:100%"></b></i><em>54.1</em></li>
+          <li><span>16K</span><i><b style="width:93%"></b></i><em>50.1</em></li>
+          <li><span>60K</span><i><b style="width:66%"></b></i><em>35.6</em></li>
         </ul>
-        <h4>Prompt processing <small>tok/s by prompt length</small></h4>
+        <h4>llama.cpp <small>with its best setting</small></h4>
         <ul>
-          <li><span>512</span><i><b style="width:100%"></b></i><em>730</em></li>
-          <li><span>30K</span><i><b style="width:57%"></b></i><em>415</em></li>
+          <li><span>2K</span><i><b style="width:45%"></b></i><em>24.2</em></li>
+          <li><span>16K</span><i><b style="width:33%"></b></i><em>17.6</em></li>
+          <li><span>60K</span><i><b style="width:21%"></b></i><em>11.2</em></li>
         </ul>
       </div>
     </article>
